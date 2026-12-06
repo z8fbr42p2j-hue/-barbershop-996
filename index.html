@@ -10,6 +10,332 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #08090c;
+      background-image: 
+        radial-gradient(circle at 50% -10%, #242936 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, #151821 0%, transparent 50%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 44px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .cover-wrap {
+      width: calc(100% + 32px);
+      height: 150px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: -44px;
+    }
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75);
+    }
+    .cover-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 20%, #08090c 100%);
+    }
+
+    .logo-box {
+      width: 88px;
+      height: 88px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #222733, #101218);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 28px;
+      margin-bottom: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      animation: fadeUp 0.4s ease forwards;
+    }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      text-align: center;
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-bottom: 14px;
+      text-align: center;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #e5e7eb;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 26px;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s infinite;
+    }
+    .dot.closed {
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      animation: none;
+    }
+
+    .cards {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.18s; }
+    .promo { opacity: 0; animation: fadeUp 0.5s ease 0.25s forwards; }
+    .grid-2 { opacity: 0; animation: fadeUp 0.5s ease 0.32s forwards; }
+    .card:nth-child(5) { animation-delay: 0.38s; }
+    .card:nth-child(6) { animation-delay: 0.44s; }
+
+    .card:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.1); }
+
+    .card-primary {
+      background: #ffffff;
+      color: #090a0d;
+      border: none;
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.16);
+    }
+    .card-primary:active { background: #e5e7eb; }
+    .card-primary .icon-wrap { background: rgba(0, 0, 0, 0.07); }
+    .card-primary svg { stroke: #090a0d; }
+    .card-primary .card-desc { color: #4b5563; }
+    .card-primary .arrow { color: #090a0d; }
+
+    .card-left { display: flex; align-items: center; gap: 14px; }
+
+    .icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .card-desc { font-size: 12px; color: #9ca3af; }
+    .arrow { color: #6b7280; font-size: 19px; font-weight: 500; }
+
+    .promo {
+      background: linear-gradient(90deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 15px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #f3f4f6;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card-square {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .card-square:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.1); }
+    .card-square span { font-size: 14px; font-weight: 500; }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .address {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 0.5s forwards;
+    }
+
+    .hidden { display: none !important; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .modal-box {
+      background: #141720; border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px; padding: 24px; width: 100%; max-width: 340px; text-align: center;
+    }
+    .modal-box h3 { margin-bottom: 12px; font-size: 18px; }
+    .wifi-info { background: rgba(255,255,255,0.05); padding: 14px; border-radius: 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
+    .btn-copy {
+      width: 100%; padding: 13px; border-radius: 13px; border: none;
+      background: #ffffff; color: #000000; font-weight: 600; font-size: 14px; cursor: pointer; margin-bottom: 8px;
+    }
+    .btn-close {
+      width: 100%; padding: 10px; border-radius: 12px; border: none;
+      background: transparent; color: #9ca3af; font-size: 13px; cursor: pointer;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="cover-wrap hidden" id="cover-wrap">
+      <img src="" alt="Cover" class="cover-img" id="cover-img">
+      <div class="cover-fade"></div>
+    </div>
+
+    <div class="logo-box" id="logo-box">996</div>
+    <h1 id="title">996</h1>
+    <p class="subtitle" id="subtitle">Спасибо за визит — ждём снова</p>
+    
+    <div class="status-pill">
+      <span class="dot" id="status-dot"></span>
+      <span id="status-text">Барбершоп • 10:00 – 22:00</span>
+    </div>
+
+    <div class="cards">
+      
+      <a href="https://wa.me" target="_blank" class="card card-primary" id="link-whatsapp">
+        <div class="card-left">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </div>
+          <div>
+            <div class="card-title">Записаться на стрижку</div>
+            <div class="card-desc">Написать в WhatsApp</div>
+          </div>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <a href="https://2gis.kg" target="_blank" class="card" id="link-2gis">
+        <div class="card-left">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <div>
+            <div class="card-title">Оставить отзыв в 2ГИС</div>
+            <div class="card-desc">Оцените работу наших мастеров</div>
+          </div>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <div class="promo" id="promo-box">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>996 — Барбершоп</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #090a0d;
       background-image: 
         radial-gradient(circle at 50% 0%, #1e222d 0%, transparent 60%),
