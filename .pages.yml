@@ -1,0 +1,42 @@
+content:
+  - name: settings
+    label: Настройки визитки 996
+    type: file
+    path: data.json
+    fields:
+      - name: title
+        label: Название заведения
+        type: string
+      - name: subtitle
+        label: Приветствие под названием
+        type: string
+      - name: badge
+        label: Подпись в рамке
+        type: string
+      - name: promo
+        label: Текст акции / подарка (оставьте пустым, чтобы скрыть)
+        type: string
+      - name: whatsapp
+        label: Ссылка на WhatsApp для записи
+        type: string
+      - name: twogis
+        label: Ссылка на 2ГИС (отзывы)
+        type: string
+      - name: masters
+        label: Ссылка на «Наши мастера»
+        type: string
+      - name: reviews
+        label: Ссылка на «Отзывы гостей»
+        type: string
+      - name: instagram
+        label: Ссылка на Instagram
+        type: string
+      - name: wifi_name
+        label: Название Wi-Fi (необязательно)
+        type: string
+      - name: wifi_pass
+        label: Пароль от Wi-Fi (если вписать — появится кнопка Wi-Fi)
+        type: string
+      - name: address
+        label: Адрес и график работы
+        type: string
